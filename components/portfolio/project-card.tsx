@@ -11,6 +11,9 @@ interface ProjectCardProps {
   images?: string[];
   tags: string[];
   github: string;
+  showcase?: boolean;
+  active?: boolean;
+  onActivate?: () => void;
 }
 
 export function ProjectCard({
@@ -20,6 +23,9 @@ export function ProjectCard({
   images,
   tags,
   github,
+  showcase = false,
+  active = false,
+  onActivate,
 }: ProjectCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isPhotosOpen, setIsPhotosOpen] = useState(false);
@@ -27,8 +33,102 @@ export function ProjectCard({
   const photoList = images && images.length > 0 ? images : image ? [image] : [];
 
   const toggleExpand = () => {
+    if (showcase) {
+      onActivate?.();
+      return;
+    }
     setIsExpanded((prev) => !prev);
   };
+
+  if (showcase) {
+    return (
+      <>
+        <article
+          onClick={toggleExpand}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleExpand();
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          aria-current={active ? 'true' : undefined}
+          className={`h-full overflow-hidden rounded-2xl border bg-card/80 backdrop-blur-sm shadow-lg transition-[transform,opacity,border-color,box-shadow] duration-500 cursor-pointer ${
+            active
+              ? 'border-primary/30 shadow-2xl'
+              : 'border-border/50 opacity-90 hover:border-primary/30'
+          }`}
+        >
+          {image && (
+            <div
+              className="relative aspect-[16/10] overflow-hidden border-b border-border/40 bg-muted"
+              onClick={(e) => {
+                if (photoList.length > 0) {
+                  e.stopPropagation();
+                  setIsPhotosOpen(true);
+                }
+              }}
+              title="Click to view photos"
+            >
+              <img
+                src={image}
+                alt={title}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+              {photoList.length > 0 && (
+                <div className="absolute right-3 top-3 rounded-full border border-white/20 bg-black/55 p-2 text-white backdrop-blur-sm">
+                  <ImageIcon className="h-4 w-4" />
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="p-5 sm:p-6">
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <h3 className="text-lg sm:text-xl font-semibold text-foreground leading-tight">
+                {title}
+              </h3>
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                title="View on GitHub"
+                aria-label={`View ${title} on GitHub`}
+                className="shrink-0 rounded-lg border border-border/50 p-2 text-muted-foreground transition-colors hover:border-primary/30 hover:bg-secondary hover:text-primary"
+              >
+                <Github className="h-4 w-4" />
+              </a>
+            </div>
+
+            <p className="mb-4 text-sm leading-relaxed text-muted-foreground line-clamp-3">
+              {description}
+            </p>
+
+            <div className="flex flex-wrap gap-1.5">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-md border border-border/40 bg-secondary/70 px-2 py-1 text-[11px] font-medium text-muted-foreground"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <ProjectPhotosModal
+          isOpen={isPhotosOpen}
+          onClose={() => setIsPhotosOpen(false)}
+          title={title}
+          images={photoList}
+        />
+      </>
+    );
+  }
 
   return (
     <>
