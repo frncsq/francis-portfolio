@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 
 export function HeroSection() {
   const roles = ['Full Stack Developer', 'UI/UX Enthusiast', 'Problem Solver', 'Tech Explorer'];
+  const resumeUrl = '/Quintinita%2C%20Francis%20Resume.pdf';
   const [roleIndex, setRoleIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -66,6 +67,17 @@ export function HeroSection() {
             className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground text-sm sm:text-base px-8"
           >
             View Projects <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+          </Button>
+
+          <Button
+            asChild
+            size="lg"
+            variant="secondary"
+            className="w-full sm:w-auto text-sm sm:text-base px-8"
+          >
+            <a href={resumeUrl} download="Quintinita, Francis Resume.pdf">
+              Download Resume <Download className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+            </a>
           </Button>
 
           <Button

@@ -1,0 +1,476 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.header {
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+}
+
+.subtitle {
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid color-mix(in oklab, var(--border) 88%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--card) 92%, var(--muted));
+  color: var(--foreground);
+  text-align: left;
+  opacity: 0;
+  translate: 0 16px;
+  transition:
+    opacity 520ms ease,
+    translate 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+  transition-delay: var(--certificate-delay, 0ms);
+  cursor: pointer;
+}
+
+.grid[data-visible='true'] .card {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translate3d(0, -4px, 0);
+  border-color: color-mix(in oklab, var(--foreground) 26%, var(--border));
+  box-shadow: 0 20px 44px -30px color-mix(in oklab, var(--foreground) 52%, transparent);
+}
+
+.card:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--foreground) 60%, transparent);
+  outline-offset: 3px;
+}
+
+.thumbnail {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+  background: var(--muted);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.category {
+  align-self: flex-start;
+  border: 1px solid color-mix(in oklab, var(--border) 76%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--secondary) 72%, transparent);
+  padding: 0.25rem 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.issuer {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+}
+
+.date {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.viewButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.viewIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform 240ms ease;
+}
+
+.card:hover .viewIcon {
+  transform: translate3d(2px, -2px, 0);
+}
+
+.emptyState {
+  display: flex;
+  min-height: 12rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px dashed color-mix(in oklab, var(--border) 92%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--card) 88%, var(--muted));
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  opacity: 0;
+  text-align: center;
+  translate: 0 12px;
+  transition:
+    opacity 520ms ease,
+    translate 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.emptyState[data-visible='true'] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.emptyIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--foreground);
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: color-mix(in oklab, #000000 72%, transparent);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.modalBackdropVisible {
+  opacity: 1;
+}
+
+.modal {
+  position: relative;
+  display: grid;
+  width: min(100%, 58rem);
+  max-height: min(86vh, 46rem);
+  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--border) 76%, transparent);
+  border-radius: 1.125rem;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 28px 80px -30px color-mix(in oklab, #000000 70%, transparent);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.97);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.modalVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.closeButton {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  color: var(--muted-foreground);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.closeButton:hover,
+.closeButton:focus-visible {
+  border-color: color-mix(in oklab, var(--foreground) 32%, var(--border));
+  color: var(--foreground);
+}
+
+.modalPreview {
+  display: grid;
+  min-width: 0;
+  min-height: 22rem;
+  place-items: center;
+  overflow: hidden;
+  border-right: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  background: color-mix(in oklab, var(--muted) 88%, var(--background));
+}
+
+.modalImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 46rem;
+  object-fit: contain;
+  animation: previewIn 260ms ease both;
+}
+
+.modalDetails {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+
+.modalTitle {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.modalDescription {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.detailList {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+}
+
+.detailItem {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.detailItem span {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.detailItem strong {
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.modalActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.pdfButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  border-radius: 0.625rem;
+  background: var(--secondary);
+  padding: 0.5rem 0.7rem;
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 180ms ease;
+}
+
+.pdfButton:hover {
+  border-color: color-mix(in oklab, var(--foreground) 32%, var(--border));
+}
+
+.modalNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.navButton {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.navButton:hover {
+  border-color: color-mix(in oklab, var(--foreground) 32%, var(--border));
+  background: var(--secondary);
+}
+
+.navCount {
+  min-width: 3rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+@keyframes previewIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modal {
+    grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    margin-bottom: 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .modal {
+    grid-template-columns: 1fr;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  .modalPreview {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  }
+
+  .modalImage {
+    max-height: none;
+  }
+
+  .modalDetails {
+    overflow: visible;
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .emptyState {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.01ms;
+    transition-delay: 0ms;
+  }
+
+  .image,
+  .viewIcon,
+  .modal,
+  .modalBackdrop,
+  .modalImage {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+
+  .modal,
+  .modalBackdrop {
+    opacity: 1;
+  }
+}

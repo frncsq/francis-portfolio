@@ -1,33 +1,39 @@
-import { skillsData } from '@/lib/skills-data';
+import type { CSSProperties } from 'react';
+import { skillCategories } from '@/lib/skills-data';
 import { SkillBadge } from './skill-badge';
+import styles from './skills-section.module.css';
 
 export function SkillsSection() {
-  const skillCategories = [
-    { title: 'Frontend', skills: skillsData.frontend },
-    { title: 'Backend', skills: skillsData.backend },
-    { title: 'Tools & DevOps', skills: skillsData.tools },
-  ];
-
   return (
-    <section id="skills" className="py-20 px-4 bg-background">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-12 text-balance">
-          Skills & Expertise
-        </h2>
+    <section id="skills" className={`${styles.section} py-20 px-4 bg-background`}>
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-balance">
+            Skills &amp; Expertise
+          </h2>
+          <p className={styles.intro}>
+            A practical toolkit for building, shipping, and maintaining modern web
+            applications.
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
-          {skillCategories.map((category) => (
-            <div key={category.title}>
-              <h3 className="text-xl font-semibold text-foreground mb-6">
-                {category.title}
-              </h3>
-
-              <div className="flex flex-wrap gap-3">
-                {category.skills.map((skill) => (
-                  <SkillBadge key={skill} skill={skill} />
-                ))}
+        <div className={styles.grid}>
+          {skillCategories.map((category, categoryIndex) => (
+            <article
+              key={category.title}
+              className={styles.category}
+              style={{ '--category-delay': `${categoryIndex * 90}ms` } as CSSProperties}
+            >
+              <div className={styles.categoryHeader}>
+                <h3 className={styles.categoryTitle}>{category.title}</h3>
               </div>
-            </div>
+
+              <ul className={styles.skillGrid}>
+                {category.skills.map((skill, skillIndex) => (
+                  <SkillBadge key={skill.name} skill={skill} index={skillIndex} />
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </div>
