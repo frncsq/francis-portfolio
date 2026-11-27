@@ -47,7 +47,7 @@ export const projects: Project[] = [
     description:
       'A web application that helps users order food from different restaurants and provides real-time information about food availability.',
     category: 'Web Application',
-    thumbnail: '/projects/kaingo.png',
+    thumbnail: '/kaingo.png',
     screenshots: [],
     features: ['Order food from restaurants', 'Real-time food availability'],
     technologies: [
