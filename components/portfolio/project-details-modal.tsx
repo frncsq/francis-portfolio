@@ -331,27 +331,6 @@ export function ProjectDetailsModal({ project, onClose }: ProjectDetailsModalPro
               )}
             </section>
 
-            <section>
-              <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-foreground">
-                My Contributions
-              </h4>
-              {project.contributions.length > 0 ? (
-                <ul className="space-y-1.5">
-                  {project.contributions.map((contribution) => (
-                    <li
-                      key={contribution}
-                      className="flex items-start gap-2 text-xs text-muted-foreground sm:text-sm"
-                    >
-                      <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                      <span>{contribution}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-xs text-muted-foreground">Contribution details to be added.</p>
-              )}
-            </section>
-
             {(project.liveDemoUrl || project.githubUrl) && (
               <div className="flex flex-wrap gap-2 border-t border-border/40 pt-3">
                 {project.githubUrl && (

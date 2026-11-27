@@ -16,7 +16,6 @@ export interface Project {
   screenshots: string[];
   features: string[];
   technologies: ProjectTechnology[];
-  contributions: string[];
   purpose?: string;
   liveDemoUrl?: string;
   githubUrl?: string;
@@ -38,7 +37,6 @@ export const projects: Project[] = [
       { name: 'Express', group: 'Backend' },
       { name: 'PostgreSQL', group: 'Database' },
     ],
-    contributions: [],
     liveDemoUrl: 'https://agparada.vercel.app',
   },
   {
@@ -56,7 +54,6 @@ export const projects: Project[] = [
       { name: 'Express', group: 'Backend' },
       { name: 'PostgreSQL', group: 'Database' },
     ],
-    contributions: [],
     liveDemoUrl: 'https://kaingo.vercel.app',
   },
   {
@@ -82,7 +79,6 @@ export const projects: Project[] = [
       { name: 'Node.js', group: 'Backend' },
       { name: 'PostgreSQL', group: 'Database' },
     ],
-    contributions: [],
   },
   {
     id: 4,
@@ -105,7 +101,6 @@ export const projects: Project[] = [
       { name: 'Node.js', group: 'Backend' },
       { name: 'PostgreSQL', group: 'Database' }
     ],
-    contributions: [],
   },
   {
     id: 5,
@@ -126,6 +121,5 @@ export const projects: Project[] = [
       { name: 'Node.js', group: 'Backend' },
       { name: 'PostgreSQL', group: 'Database' },
     ],
-    contributions: [],
   },
 ];
