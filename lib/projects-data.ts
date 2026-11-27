@@ -29,7 +29,7 @@ export const projects: Project[] = [
     description:
       'A mobile application that helps users find parking spots and provides real-time information about parking availability.',
     category: 'Mobile Application',
-    thumbnail: '/projects/parkwise.png',
+    thumbnail: '/projects/agparada.jpg',
     screenshots: [],
     features: ['Find parking spots', 'Real-time parking availability'],
     technologies: [
